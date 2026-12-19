@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SWTHZ Front Desk Help</title>
+<meta name="claude:search" content="A phone-first quick reference for front desk staff at a contrast therapy studio. Staff pick a problem area such as cold plunge, sauna, guest, building or front desk tech, then a specific problem, and see whether they can handle it themselves, when to tell a manager, which ticket to file and the steps to take. Dark header, large tap targets, colour-coded answer cards and a search box. Also called a troubleshooting guide, escalation guide or what-do-I-do page.">
+<meta name="theme-color" content="#15181a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="SWTHZ Help"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#15181a;--mut:#5a6368;--line:#d9dedf;--bg:#f4f6f5;--card:#fff;--teal:#0f6f7c;--you:#1d6b3a;--youbg:#e6f3ea;--mgr:#8a5a00;--mgrbg:#fdf1d8;--em:#a3211b;--embg:#fbe7e5}
+*{box-sizing:border-box}html{font:17px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--ink);color:#f3efe6;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .9rem;position:sticky;top:0;z-index:3}
+.bar{display:flex;align-items:center;gap:.6rem;max-width:40rem;margin:0 auto}
+.mark{font:900 1.3rem/1 "Archivo",system-ui,sans-serif;letter-spacing:.04em}.mark small{display:block;font:600 .72rem/1.2 "DM Sans",sans-serif;color:#9fd3cb;letter-spacing:.02em;margin-top:.2rem}
+#studio{margin-left:auto;font:600 .85rem/1 inherit;padding:.5rem .4rem;border-radius:6px;border:1px solid #6b7478;background:#22272a;color:#f3efe6;max-width:9.5rem}
+#q{display:block;width:100%;max-width:40rem;margin:.7rem auto 0;font:inherit;padding:.65rem .8rem;border-radius:8px;border:0}
+main{max-width:40rem;margin:0 auto;padding:1rem}
+.em{display:block;width:100%;text-align:left;background:var(--em);color:#fff;border:0;border-radius:10px;padding:.9rem 1rem;font-weight:700;margin-bottom:1rem}
+.em small{display:block;font-weight:400;opacity:.92}
+h2{font:800 1.15rem/1.2 "Archivo",system-ui,sans-serif;margin:.2rem 0 .7rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem .8rem;text-align:left;min-height:4.6rem}
+.cat b{display:block;font-size:1rem}.cat span{font-size:.8rem;color:var(--mut)}
+.back{background:none;border:0;color:var(--teal);font-weight:700;padding:.4rem 0;margin-bottom:.4rem}
+.item{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;margin-bottom:.5rem}
+.item span.t{flex:1}.dot{flex:none;width:.7rem;height:.7rem;border-radius:50%}
+.dot.you{background:var(--you)}.dot.mgr{background:#d08a00}.dot.em{background:var(--em)}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.badge{display:inline-block;font-weight:700;font-size:.85rem;border-radius:6px;padding:.3rem .6rem;margin-bottom:.6rem}
+.badge.you{background:var(--youbg);color:var(--you)}.badge.mgr{background:var(--mgrbg);color:var(--mgr)}.badge.em{background:var(--embg);color:var(--em)}
+.ans h3{font:800 1.25rem/1.2 "Archivo",system-ui,sans-serif;margin:0 0 .6rem}
+.ans ol{margin:0 0 .8rem;padding-left:1.3rem}.ans li{margin-bottom:.45rem}
+.row{border-top:1px solid var(--line);padding:.6rem 0 0;margin-top:.6rem;font-size:.93rem}.row>b:first-child{display:block;font-size:.78rem;color:var(--mut)}
+.row a{color:var(--teal);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;color:var(--mut);margin:1rem 0 0}.key i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem}
+.chain{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;margin-top:1rem;font-size:.9rem}
+.none{color:var(--mut);padding:1rem 0}
+</style>
+<header><div class="bar"><div class="mark">SWTHZ<small>Front desk help</small></div>
+<select id="studio" aria-label="Your studio"><option value="">Pick your studio</option><option value="sr">Salt River</option><option value="ch">Chandler</option><option value="pv">Paradise Valley</option></select></div>
+<input id="q" type="search" placeholder="Search a problem: CF code, late exit, AC" aria-label="Search for a problem"></header>
+<main id="app"></main>
+<script>
+const STUDIOS={sr:{n:'Salt River',mgr:'Selina',addr:'8390 N 90th St, Suite 119, Scottsdale',phone:'(480) 405-4670'},ch:{n:'Chandler',mgr:'Lexi',addr:'2855 W Ray Rd, Suite 9, Chandler, AZ 85224',phone:'(480) 376-1095'},pv:{n:'Paradise Valley',mgr:'Christa',addr:'10810 N Tatum Blvd, Suite 105, Phoenix, AZ 85028',phone:'(480) 418-3140'}};
+const EQ='File an <b>Equipment Issues</b> ticket in Prospr: suite number, what you see, when it started, what you tried, a photo.';
+const INV='File an <b>Inventory Needs</b> ticket in Prospr: the item, how many are left, how fast you use them.';
+const PLUNGE='<a href="https://bit.ly/PlungeHelpTicket">Plunge help ticket form</a>';
+// l: you = handle it yourself, mgr = tell your manager, em = emergency
+const DATA=[
+{id:'plunge',n:'Cold plunge',d:'Codes, water, temperature',items:[
+ {t:'CF on the display',l:'you',s:['Pause the plunge on the side panel.','Change the filter.','Unpause and wait 5 minutes.','If CF is still showing, close the suite and move the booking.'],k:EQ+' Message your manager so a '+PLUNGE+' gets filed.',m:'Only if the filter change did not clear it.'},
+ {t:'OR on the display',l:'mgr',s:['Close the suite now. The tub has shut itself off and needs a technician.','Move or rebook the guests for that suite.','Do not try to restart it.'],k:EQ+' Say it is an OR code.',m:'Right away. Your manager files the '+PLUNGE+'.'},
+ {t:'Water is not cold',l:'you',s:['Check the set point is 50&deg;F.','Check the tub is not paused.','Look for a CF or OR code and follow that answer.','Still warm after 30 minutes: close the suite.'],k:EQ,m:'If it is still warm after your checks.'},
+ {t:'Cloudy water or a smell',l:'you',s:['Close the suite.','Test the water and correct it using the chart in your handbook (chapter 11).','Retest in 3 to 5 hours.'],k:'If it has not cleared by the retest: '+EQ,m:'If it has not cleared by the retest.'},
+ {t:'Film or oil on the surface',l:'you',s:['Skim the top layer off with a bucket or a floor mat towel.','Empty the skimmer basket.'],m:'No need unless it keeps coming back.'},
+ {t:'Hair or debris in the tub',l:'you',s:['Pause the plunge.','Empty and rinse the skimmer basket.','Vacuum the bottom and both intake strainers.','Unpause.']},
+ {t:'Chlorine or pH out of range',l:'you',s:['Follow the chart for that tub model in your handbook (chapter 11).','Retest when the chart says to.','Out of range two days running: ticket it.'],k:'Two days running: '+EQ,m:'If it will not come back into range.'},
+ {t:'Water on the floor around the tub',l:'mgr',s:['Close the suite and keep guests out.','If water is near the plug or outlet, do not touch the plug. Tell your manager now.','Towel up what you can and put out a wet floor sign.','Take a photo of where it is coming from.'],k:EQ,m:'Right away.'},
+ {t:'Plunge support told us to turn a tub off',l:'mgr',s:['Do it at once: off, and drained or unplugged if they said so.','Close the suite and put a note on the door.','Do not turn it back on until your manager says so.'],m:'Right away.'}]},
+{id:'sauna',n:'Sauna',d:'Codes, heat, sound',items:[
+ {t:'C5 on the keypad',l:'you',s:['The smoke sensor has tripped, almost always from dust.','Blow the sensor out with canned air.','If it returns the same day, close the suite.'],k:'If it returns: '+EQ,m:'Only if it keeps coming back.'},
+ {t:'Sauna will not turn on',l:'you',s:['Unplug it, wait 60 seconds, plug it back in.','Still dead: close the suite and move the booking.','Do not open any panels.'],k:EQ,m:'If the unplug did not fix it. Your manager checks the breaker and contacts Clearlight.'},
+ {t:'Slow to heat, or one panel is cold',l:'mgr',s:['Note which panel feels cold.','Tell the guest before they go in, or move them to another suite.'],k:EQ,m:'The same shift.'},
+ {t:'No TV sound in the sauna',l:'you',s:['On the TV, open the Bluetooth menu and reconnect to that suite\'s sauna.','Check a guest\'s phone has not taken the connection.']},
+ {t:'Keypad is dead or acting up',l:'you',s:['Unplug the sauna for 60 seconds and plug it back in, once.','Still wrong: close the suite if it cannot hold temperature.'],k:EQ,m:'If the restart did not fix it.'},
+ {t:'Wrong temperature or light for a guest',l:'you',s:['Standard is 150&deg;F, continuous mode, blue light.','Preset what the booking alert asks for before they arrive.']}]},
+{id:'shower',n:'Shower and suite',d:'Vitamin C, water, doors, TV',items:[
+ {t:'Vitamin C cartridge is empty',l:'you',s:['Untwist the empty cartridge and twist in a new one.','Last few in stock: file an inventory ticket.'],k:INV},
+ {t:'No hot water',l:'mgr',s:['Check a second shower to confirm.','Close affected suites and move bookings.'],k:EQ,m:'Right away. This is an emergency-level repair.'},
+ {t:'Shower head dripping',l:'you',s:['Tighten it by hand.','Still dripping: tell your manager, who orders a replacement.'],k:EQ,m:'If tightening did not stop it.'},
+ {t:'Low shower pressure or dripping faucet',l:'mgr',s:['The suite can stay open if the guest can still rinse.'],k:EQ,m:'The same shift.'},
+ {t:'Loose doorknob or wobbly door',l:'you',s:['Tighten it with the screwdriver at the desk.','If it will not hold or the door will not latch, close the suite.'],k:'If it will not hold: '+EQ,m:'If you cannot fix it.'},
+ {t:'TV dark, flickering or frozen',l:'you',s:['Check the power and HDMI cables at both ends.','Turn it off and on.','The suite can stay open; tell the guest.'],k:'Still not working: '+EQ},
+ {t:'EGO dispenser empty',l:'you',s:['Refill from stock.','Running low on stock: file an inventory ticket.'],k:INV}]},
+{id:'bevi',n:'Bevi and retail',d:'Water station, LMNT, boxed water',items:[
+ {t:'Bevi is out of a flavor',l:'you',s:['Swap in a new flavor box from stock.','None in stock: file an inventory ticket.'],k:INV},
+ {t:'Sparkling water is flat',l:'you',s:['The CO2 tank is empty. Swap it if you have been shown how.','If not, put a sign on it and tell your manager.'],k:INV,m:'If you have not been trained on the swap.'},
+ {t:'Bevi screen is black or frozen, or it is leaking',l:'mgr',s:['Leaking: put towels down and a wet floor sign.','Put an "out of order" sign on it.'],k:EQ,m:'The same shift. Your manager contacts Bevi.'},
+ {t:'LMNT, boxed water or other retail is low',l:'you',s:['Face what is left to the front.'],k:INV}]},
+{id:'guest',n:'Guest issue',d:'Fees, refunds, cancels, complaints',items:[
+ {t:'Guest is still in the suite past their time',l:'you',s:['Knock and let them know the session has ended.','10 minutes or more past the end time: the $20 late exit fee applies.','Charge it in Mindbody: client profile, point of sale, services, fees.','Say: "Sessions end right at the hour so the next suite is ready. Today ran over, so the $20 late exit fee applies."'],m:'If they dispute it or it keeps happening.'},
+ {t:'Guest is upset about a late cancel fee',l:'mgr',s:['Explain kindly: cancelling inside 6 hours is a late cancel. It is $10, or a session for packs and limited memberships.','Do not waive it yourself.','Tell them you will pass it to the manager, and do it today.'],m:'Same day. Only a manager waives a fee.'},
+ {t:'Guest wants a refund or credit',l:'mgr',s:['Listen and write down what happened.','Do not promise a refund or credit.','Say: "I\'ll get this to our manager today and she\'ll follow up with you."','Put a note on the client profile.'],m:'Same day. Refunds are a manager decision.'},
+ {t:'Guest wants to cancel or freeze',l:'mgr',s:['Ask what has changed. There may be an option that fits better.','Give them the form from AXLE Forms (cancellation or freeze).','Do not terminate anything in Mindbody yourself.'],m:'Same day. The manager makes the save call and processes it.'},
+ {t:'Guest is unhappy or complaining',l:'you',s:['Listen without interrupting. Thank them for telling you.','Fix what you can right now: a clean suite, a towel, a different suite.','Do not offer free sessions or money back.','Write what happened on the client profile.'],m:'The same shift, and right away if they ask for a manager.'},
+ {t:'No waiver, or the waiver form errors',l:'you',s:['No signed waiver means no session.','Form error: the name, email and phone in AXLE Capture must match Mindbody exactly. Fix the profile and try again.']},
+ {t:'No card on file, or card declined',l:'you',s:['Send the card link from AXLE (the dollar sign).','Once it is updated, run the payment in Mindbody.','We are cashless. Do not take cash.'],m:'If the card still fails.'},
+ {t:'Child under 12, or a teen without a guardian',l:'you',s:['Under 12 cannot be in the studio, including the lobby.','12 to 17 need a guardian in the same suite.','Say: "For safety we can\'t have children under 12 in the studio."'],m:'If the guest pushes back.'},
+ {t:'Guest arrived late',l:'you',s:['The session started at the booked time. They have what is left.','Say: "Your suite is yours until [end time], so let\'s get you right in."']},
+ {t:'Guest asks a billing question you cannot answer',l:'mgr',s:['Do not guess. Take their name and question.','Put a note on the client profile.'],m:'Same day.'},
+ {t:'Guest left something behind',l:'you',s:['Put it in lost and found with the date and suite.','Note it on the client profile if you know whose it is.']},
+ {t:'Guest feels dizzy, faint or unwell',l:'em',goto:'em'}]},
+{id:'building',n:'Building',d:'AC, plumbing, power, pests',items:[
+ {t:'AC is not cooling',l:'you',s:['Check the thermostat is on, set to Auto or Cool, at 72 to 74&deg;F.','Take a photo of the thermostat.'],k:EQ,m:'The same shift. It needs someone on site within 24 hours.'},
+ {t:'Water leaking from the ceiling',l:'mgr',s:['Move guests away. Put a bucket and a wet floor sign down.','Take photos.','Close any suite it affects.'],k:EQ,m:'Right away. This is usually the roof or the AC and goes to the landlord.'},
+ {t:'Toilet is overflowing or water is spraying',l:'mgr',s:['Turn off the water valve behind the toilet or under the sink if you can reach it.','Close the bathroom or suite. Wet floor sign.','Take a photo.'],k:EQ,m:'Right away.'},
+ {t:'Toilet will not flush',l:'you',s:['Plunge it.','Still blocked: put an "out of order" sign on the door.'],k:EQ,m:'If plunging did not work.'},
+ {t:'Toilet keeps running',l:'you',s:['Lift the tank lid and free the chain if it is caught.'],k:'Still running: '+EQ},
+ {t:'Power is out in the whole studio',l:'mgr',s:['Help guests out of suites safely.','Ask the neighbors if they are out too.','Stop new sessions.'],m:'Right away. Call, do not just message.'},
+ {t:'Power is out in part of the studio',l:'mgr',s:['Close the affected suites.','Do not touch the breaker panel unless your manager walks you through it.'],k:EQ,m:'Right away.'},
+ {t:'Light out or flickering',l:'you',s:['Note which light.'],k:EQ},
+ {t:'Bugs or pests',l:'mgr',s:['Clean the area. Take a photo.','Close the suite if it is in one.'],k:EQ,m:'The same shift.'},
+ {t:'Damage: paint, tile, door, wall',l:'you',s:['Take a photo.','If it is a safety hazard, close the area.'],k:EQ,m:'Only if it is a hazard.'},
+ {t:'Smoke or fire',l:'em',goto:'em'}]},
+{id:'tech',n:'Front desk tech',d:'Mindbody, Dinggly, texts, phones',items:[
+ {t:'Mindbody is slow or down',l:'you',s:['Check status.mindbodyonline.com.','Keep a paper list of who arrived.','Ring sales up when it is back.'],m:'If it is down more than 15 minutes.'},
+ {t:'Card reader will not read',l:'you',s:['Use the card stored on the profile.','No stored card: send the AXLE card link.'],k:EQ},
+ {t:'Dinggly button does not ring the iPad',l:'you',s:['Check the iPad is logged in to the right studio with the volume all the way up.','Press the button again. The first press after a long idle can be missed.','Dead light on the button: recharge it.','Still nothing: that suite cannot be used until it works.'],k:EQ,m:'If a suite has no working button.'},
+ {t:'Dinggly alert will not stop',l:'you',s:['Go to the suite first, every time.','Then clear it: tap the notification, swipe the call right, tap the green check.']},
+ {t:'I am not getting shift or Concierge texts',l:'you',s:['Open SWTHZ Scheduling and check your mobile number is right and text alerts are on.','Check you did not reply STOP. If you did, text START to the same number.','Check you are on the posted schedule for this shift.'],m:'If all three are right and texts still do not come.'},
+ {t:'Shift checklist link says expired',l:'you',s:['Links work for today and tomorrow only.','Use the newest text, or ask your manager to resend it.']},
+ {t:'Front desk computer will not start',l:'you',s:['Check the power cable at both ends.','Use the iPad for Mindbody in the meantime.'],k:EQ},
+ {t:'Phones or AXLE texting not working',l:'mgr',s:['Try signing out of AXLE and back in.','Use the AXLE Talk app on the studio phone if the computer is the problem.'],m:'The same shift. Missed calls are missed sales.'},
+ {t:'Music is off or the wrong playlist',l:'you',s:['Open the Sonos app on the front desk iPad and restart the SWTHZ playlist.','Keep it low enough that it cannot be heard in suites.']},
+ {t:'I forgot a login or am locked out',l:'mgr',s:['Do not use someone else\'s login.','Prospr: use "Forgot password" on the sign-in page.'],m:'For Mindbody, AXLE and The Houz, your manager resets it.'}]},
+{id:'supply',n:'Supplies and laundry',d:'Running low, towels',items:[
+ {t:'Running low on something',l:'you',s:['Do not wait until it is gone.'],k:INV},
+ {t:'We are completely out of something guests need',l:'mgr',s:['Check the stock room and the other suites.'],k:INV,m:'Right away, so it can be brought from another studio.'},
+ {t:'Running out of clean towels',l:'you',s:['Laundry is now the first job in the building.','10 to 12 towels a load, wash cold, dry high.','Fold as soon as a load is dry.'],m:'If you will not have towels for the next sessions.'},
+ {t:'Washer or dryer is not working',l:'mgr',s:['Note what the display says. Take a photo.','Do not force the door.'],k:EQ,m:'The same shift.'},
+ {t:'Out of plunge chemicals or test strips',l:'mgr',s:['Do not skip the water test. Borrow from another suite\'s kit if there is one.'],k:INV,m:'Right away.'}]},
+{id:'me',n:'Me and my shift',d:'Late, calling out, swaps, injury',items:[
+ {t:'I am running late or need to call out',l:'mgr',s:['Call or message your studio manager directly, as early as you can.','Post in your studio channel on Prospr so the team can cover.','A text to a coworker is not notice.'],m:'Now.'},
+ {t:'I need to swap or give away a shift',l:'you',s:['Use Offer shift in SWTHZ Scheduling.','The shift is still yours until someone picks it up and the manager approves.']},
+ {t:'I am alone and it is too busy',l:'mgr',s:['Guests in the building come first: check-ins, suite flips, safety.','Let calls go to voicemail and return them when you can.'],m:'Now, so help can be sent.'},
+ {t:'I got hurt at work',l:'mgr',s:['Stop and look after the injury. Use the first aid kit.','Serious: call 911.'],m:'The same day, however small it is.'},
+ {t:'The last shift did not finish closing',l:'you',s:['Use Report Incomplete Closing in the checklist app.','Then do the missed tasks before guests arrive.']},
+ {t:'I am not sure whether I am allowed to do something',l:'mgr',s:['Prices, refunds, credits, waived fees and anything outside written policy: ask first.','If no manager answers and it cannot wait, do the safe thing: keep the guest safe, close the suite, write it down.'],m:'Before you do it.'}]}
+];
+const EM={t:'Emergency',items:[
+ {t:'Someone collapsed, has chest pain or cannot breathe',s:['Call 911. Give the studio address.','Send someone to the door to meet the ambulance.','Turn the sauna off. Start CPR if you are trained. Bring the AED and follow its voice.','Stay with them until help arrives.','Then call your manager.']},
+ {t:'Guest is overheated, dizzy or faint',s:['Help them out of the heat to the lobby. Sit or lie them down.','Cold compress on the back of the neck and forehead.','Water in slow sips. An LMNT or something sugary if they feel shaky.','Never send them into the plunge to cool down.','No better in a few minutes, or you are unsure: call 911.','Tell your manager and fill out an incident report.']},
+ {t:'Suite help button or Concierge red button',s:['Go to the suite now.','Knock and say who you are. Go in if there is no answer.','Help the guest, then clear the alert.']},
+ {t:'Smoke or fire',s:['Get everyone out by the nearest exit. Check suites on the way if it is safe.','Call 911.','Meet in the parking lot, away from the building.','Then call your manager.']},
+ {t:'Someone threatening or unsafe is in the studio',s:['Keep your distance. Do not argue.','Call 911.','Then call your manager.']},
+ {t:'Blood, vomit or other bodily fluids',s:['Close the suite.','Gloves, mask and eye protection from the biohazard kit.','Follow the kit steps. Then clean the whole suite.','Tell your manager and fill out an incident report.']}]};
+const $=s=>document.querySelector(s),app=$('#app'),q=$('#q'),sel=$('#studio');
+let studio='';try{studio=localStorage.getItem('swthzHelpStudio')||''}catch(e){}
+const qs=new URLSearchParams(location.search).get('s');if(qs&&STUDIOS[qs]){studio=qs;try{localStorage.setItem('swthzHelpStudio',qs)}catch(e){}}
+sel.value=studio;
+sel.addEventListener('change',()=>{studio=sel.value;try{localStorage.setItem('swthzHelpStudio',studio)}catch(e){} route()});
+const LBL={you:'You can handle this',mgr:'Tell your manager',em:'Emergency'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mgrName(){return studio?STUDIOS[studio].mgr+', your studio manager':'your studio manager'}
+function home(){
+ app.innerHTML='<button class="em" data-go="em">Emergency<small>Medical, fire, safety, help button</small></button><h2>What is the problem with?</h2><div class="grid">'+
+ DATA.map(c=>`<button class="cat" data-go="${c.id}"><b>${c.n}</b><span>${c.d}</span></button>`).join('')+'</div>'+
+ '<div class="key"><span><i style="background:var(--you)"></i>You can handle it</span><span><i style="background:#d08a00"></i>Tell your manager</span><span><i style="background:var(--em)"></i>Emergency</span></div>'+
+ '<div class="chain"><b>Who to go to, in order:</b> the shift lead or ASM, then '+mgrName()+', then Christie Lee, the regional manager. Message on Prospr; call if it cannot wait.</div>';
+}
+function list(c){
+ app.innerHTML='<button class="back" data-go="">&larr; All problems</button><h2>'+c.n+'</h2>'+c.items.map((it,i)=>`<button class="item" data-go="${it.goto||c.id+'-'+i}"><span class="dot ${it.l}"></span><span class="t">${it.t}</span></button>`).join('');
+}
+function emList(){
+ app.innerHTML='<button class="back" data-go="">&larr; All problems</button><h2>Emergency</h2>'+(studio?`<div class="ans" style="margin-bottom:.7rem;border-color:var(--em)"><b>Address for 911:</b> SWTHZ ${STUDIOS[studio].n}, ${STUDIOS[studio].addr}<br><b>Studio line:</b> ${STUDIOS[studio].phone}</div>`:'<div class="ans" style="margin-bottom:.7rem">Pick your studio at the top to see the address to give 911.</div>')+
+ EM.items.map((it,i)=>`<button class="item" data-go="em-${i}"><span class="dot em"></span><span class="t">${it.t}</span></button>`).join('');
+}
+function answer(it,l,back,backName){
+ const lvl=l||it.l;
+ app.innerHTML=`<button class="back" data-go="${back}">&larr; ${backName}</button><div class="ans"><span class="badge ${lvl}">${LBL[lvl]}</span><h3>${it.t}</h3><ol>${it.s.map(x=>'<li>'+x+'</li>').join('')}</ol>`+
+ (it.k?`<div class="row"><b>Ticket</b>${it.k}</div>`:'')+
+ (lvl==='em'?`<div class="row"><b>Afterward</b>Tell ${mgrName()}. Everyone on shift fills out an incident report (the QR code at the desk, or AXLE Forms) and emails it to incidents@sweathouz.com.</div>`:
+  `<div class="row"><b>Tell ${studio?STUDIOS[studio].mgr:'your manager'}?</b>${it.m||'Not needed. Mention it in your shift handover.'}</div>`)+
+ (lvl!=='em'?'<div class="row"><b>Always</b>Leave a note for the next shift about anything unfinished or out of service.</div>':'')+'</div>';
+ window.scrollTo(0,0);
+}
+function search(v){
+ const re=new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),hits=[];
+ DATA.forEach(c=>c.items.forEach((it,i)=>{if(!it.goto&&re.test(it.t+' '+it.s.join(' ')+' '+c.n))hits.push({go:c.id+'-'+i,t:it.t,l:it.l,c:c.n})}));
+ EM.items.forEach((it,i)=>{if(re.test(it.t+' '+it.s.join(' ')))hits.push({go:'em-'+i,t:it.t,l:'em',c:'Emergency'})});
+ app.innerHTML='<h2>Results</h2>'+(hits.length?hits.map(h=>`<button class="item" data-go="${h.go}"><span class="dot ${h.l}"></span><span class="t">${h.t}<br><small style="color:var(--mut)">${h.c}</small></span></button>`).join(''):'<p class="none">Nothing matches. Try one word, or clear the search and pick an area. If you are still stuck, message your manager.</p>');
+}
+function route(){
+ const v=q.value.trim();if(v.length>1)return search(v);
+ const h=location.hash.slice(1);
+ if(!h)return home(); if(h==='em')return emList();
+ const m=h.match(/^([a-z]+)-(\d+)$/);
+ if(m){ if(m[1]==='em'&&EM.items[m[2]])return answer(EM.items[m[2]],'em','em','Emergency'); const c=DATA.find(x=>x.id===m[1]); if(c&&c.items[m[2]])return answer(c.items[m[2]],null,c.id,c.n); }
+ const c=DATA.find(x=>x.id===h); if(c)return list(c); home();
+}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;q.value='';const g=b.dataset.go;if(location.hash.slice(1)===g)route();else location.hash=g;window.scrollTo(0,0)});
+addEventListener('hashchange',route);let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(route,150)});route();
+</script></body></html>
