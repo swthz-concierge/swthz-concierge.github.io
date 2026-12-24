@@ -1,0 +1,24 @@
+/* Quiet Precision Soft layer for the shift checklist page. The printable sheet itself stays a white page. */
+:root:root { color-scheme: dark; --ink: var(--qp-surface); --panel: var(--qp-surface); --line: var(--qp-divider); --sand: var(--qp-text); --stone: var(--qp-muted); --bronze: var(--qp-primary); --ember: var(--qp-alert); }
+:root:root[data-theme="light"] { color-scheme: light; }
+:root:root body { background: var(--qp-surface); color: var(--qp-text); font-family: var(--qp-sans); font-variant-numeric: tabular-nums; transition: background-color 350ms var(--qp-ease), color 350ms var(--qp-ease); }
+:root:root header { border-bottom: 1px solid var(--qp-divider); padding: 22px 20px 16px; }
+:root:root header h1 { font-family: var(--qp-serif); font-weight: 400; font-size: clamp(1.8rem, 6.4vw, 2.5rem); line-height: 1.04; letter-spacing: -.04em; }
+:root:root header p { color: var(--qp-muted); font-size: .9375rem; }
+:root:root .gate { background: var(--qp-surface); border: 0; border-radius: 28px; box-shadow: var(--qp-out); padding: 24px; }
+:root:root .gate label, :root:root .who label { color: var(--qp-muted); }
+:root:root .gate input, :root:root .who input { background: var(--qp-control); color: var(--qp-text); border: 0; border-radius: 3rem; box-shadow: var(--qp-down); min-height: 48px; padding-left: 20px; padding-right: 20px; font-family: var(--qp-sans); }
+:root:root button { font-family: var(--qp-sans); font-weight: 700; min-height: 48px; border: 0; border-radius: 3rem; padding: 11px 22px; color: var(--qp-on-primary);
+  background: linear-gradient(155deg, var(--qp-primary-lift), var(--qp-primary)); box-shadow: -4px -4px 10px var(--qp-glow), 4px 7px 13px var(--qp-shade), inset 1px 1px 2px #ffffff70, inset -1px -2px 3px #00000025;
+  transition: transform .2s var(--qp-snap), box-shadow .2s; touch-action: manipulation; }
+:root:root button:active:not(:disabled) { transform: scale(.975); box-shadow: inset 3px 3px 7px #0005, inset -3px -3px 7px #fff2; transition-duration: 95ms; }
+:root:root button.quiet { background: var(--qp-secondary); color: var(--qp-text); font-weight: 400; border: 0; box-shadow: var(--qp-out); }
+:root:root button.quiet:active:not(:disabled) { box-shadow: var(--qp-down); }
+:root:root button:focus-visible, :root:root input:focus-visible { outline: 2px solid var(--qp-outline); outline-offset: 3px; }
+:root:root .msg { color: var(--qp-alert); }
+:root:root .bar span, :root:root .tip { color: var(--qp-muted); }
+:root:root .sheet { border-radius: 20px; box-shadow: var(--qp-out); }
+:root:root .qp-theme-switch { min-height: 44px; font-weight: 400; color: var(--qp-muted); background: var(--qp-secondary); box-shadow: var(--qp-small); padding: 8px 20px; font-size: .875rem; }
+.qp-theme-row { text-align: center; padding: 8px 16px 40px; }
+@media print { :root:root body { background: #fff; color: #111; } :root:root .sheet { box-shadow: none; border-radius: 0; } .qp-theme-row { display: none; } }
+@media (prefers-reduced-motion: reduce) { :root:root button, :root:root body { transition: none !important; } :root:root button:active { transform: none !important; } }

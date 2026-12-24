@@ -1,0 +1,62 @@
+/* Quiet Precision Soft layer for the member Concierge page. Dusk only: the page is seen in dim suites and carries the white SWTHZ mark. */
+:root:root { color-scheme: dark; --paper: var(--qp-surface); --card: var(--qp-surface); --ink: var(--qp-text); --muted: var(--qp-muted); --line: var(--qp-divider);
+  --tan: var(--qp-primary); --tan-hi: var(--qp-primary-lift); --accent: var(--qp-primary); --soft: rgba(213,190,163,.14); --ok: #8fcfa5; --danger: var(--qp-alert); --f: var(--qp-sans); }
+:root:root body { background: var(--qp-surface); color: var(--qp-text); font-family: var(--qp-sans); font-size: 16px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+:root:root button, :root:root textarea, :root:root input { font-family: var(--qp-sans); }
+:root:root .hero, :root:root #boot, :root:root #pTimer, :root:root #wait { background: var(--qp-surface); color: var(--qp-text); }
+:root:root .cn { color: var(--qp-text); } :root:root .cn::before, :root:root .cn::after { background: var(--qp-text); }
+:root:root .hero h1, :root:root #wTitle, :root:root #boot .bq, :root:root .vc h3 { font-family: var(--qp-serif); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+:root:root .hero h1 { font-size: 2.3rem; } :root:root #wTitle { font-size: 2.4rem; } :root:root #boot .bq { font-size: 1.7rem; } :root:root .vc h3 { font-size: 1.6rem; }
+:root:root .hero p, :root:root .coach { color: var(--qp-muted); font-weight: 400; }
+:root:root .bt small, :root:root .safe { color: var(--qp-muted); }
+:root:root .tx small, :root:root .vc p, :root:root .foot, :root:root .retail { font-weight: 400; }
+:root:root .tx b { font-weight: 700; }
+
+/* tabs: flat words, the current one underlined */
+:root:root .tabs { background: var(--qp-surface); border-top: 1px solid var(--qp-divider); border-bottom: 1px solid var(--qp-divider); }
+:root:root .tabs button { color: var(--qp-muted); font-size: .8125rem; letter-spacing: 0; text-transform: none; font-weight: 400; }
+:root:root .tabs button.on { color: var(--qp-text); font-weight: 700; border-bottom-color: var(--qp-text); }
+
+/* request cards: raised, pressed in when chosen */
+:root:root .item { background: var(--qp-surface); border: 0; border-radius: 24px; box-shadow: var(--qp-out); transition: box-shadow .2s, background-color .24s; }
+:root:root .item.on { background: var(--qp-selection); box-shadow: var(--qp-down); }
+:root:root .ic { background: var(--qp-control); box-shadow: var(--qp-down); color: var(--qp-primary); }
+:root:root .item.on .ic { background: linear-gradient(155deg, var(--qp-primary-lift), var(--qp-primary)); box-shadow: var(--qp-small); color: var(--qp-on-primary); }
+:root:root .ck { border: 0; background: var(--qp-control); box-shadow: var(--qp-down), 0 0 0 1px var(--qp-box-edge); color: var(--qp-on-primary); }
+:root:root .item.on .ck { background: linear-gradient(155deg, var(--qp-primary-lift), var(--qp-primary)); box-shadow: var(--qp-small); }
+:root:root .pill { background: var(--qp-secondary); border: 0; box-shadow: var(--qp-small); color: var(--qp-text); min-height: 44px; font-size: .875rem; }
+:root:root .pill[aria-pressed="true"] { background: var(--qp-selection); box-shadow: var(--qp-down); color: var(--qp-text); font-weight: 700; }
+:root:root .otxt, :root:root textarea { background: var(--qp-control); border: 0; box-shadow: var(--qp-down); color: var(--qp-text); border-radius: 20px; }
+:root:root .otxt { border-radius: 3rem; padding-left: 18px; padding-right: 18px; }
+:root:root .otxt:focus, :root:root textarea:focus { outline: none; box-shadow: var(--qp-down), 0 0 0 2px var(--qp-outline); }
+:root:root ::placeholder { color: var(--qp-muted); opacity: 1; }
+:root:root .hint { background: var(--qp-control); box-shadow: var(--qp-down); border-radius: 18px; color: var(--qp-text); }
+:root:root .price { background: var(--qp-control); color: var(--qp-primary); }
+:root:root .dock { background: linear-gradient(rgba(32,32,35,0), var(--qp-surface) 30%); }
+
+/* actions: raised, press reverses the shadow */
+:root:root .send, :root:root .go, :root:root .vb, :root:root .vb.tan, :root:root .after a.hi { background: linear-gradient(155deg, var(--qp-primary-lift), var(--qp-primary)); color: var(--qp-on-primary); border: 0; border-radius: 3rem;
+  font-weight: 700; font-size: 1rem; letter-spacing: 0; text-transform: none; min-height: 52px;
+  box-shadow: -4px -4px 10px var(--qp-glow), 4px 7px 13px var(--qp-shade), inset 1px 1px 2px #ffffff70, inset -1px -2px 3px #00000025; transition: transform .2s var(--qp-snap), box-shadow .2s; touch-action: manipulation; }
+:root:root .send:not(:disabled):active, :root:root .go:active, :root:root .vb:active { background: linear-gradient(155deg, var(--qp-primary-lift), var(--qp-primary)); transform: scale(.975); box-shadow: inset 3px 3px 7px #0005, inset -3px -3px 7px #fff2; transition-duration: 95ms; }
+:root:root .go.ghost, :root:root .after a { background: var(--qp-secondary); color: var(--qp-text); border: 0; font-weight: 400; font-size: .9375rem; letter-spacing: 0; text-transform: none; box-shadow: var(--qp-out); }
+:root:root .go.ghost:active { box-shadow: var(--qp-down); }
+:root:root .after a.hi { color: var(--qp-on-primary); font-weight: 700; }
+
+/* timer */
+:root:root .phs, :root:root .rset { background: var(--qp-track); border: 0; border-radius: 2rem; box-shadow: var(--qp-down); padding: 4px; }
+:root:root .phs button, :root:root .rset button { color: var(--qp-muted); font-size: .8125rem; letter-spacing: 0; text-transform: none; font-weight: 400; border-radius: 2rem; }
+:root:root .phs button.on, :root:root .rset button.on { background: var(--qp-secondary); color: var(--qp-text); font-weight: 700; box-shadow: var(--qp-small); }
+:root:root .dial .tm { font-family: var(--qp-sans); font-weight: 400; letter-spacing: -.05em; }
+:root:root .dial .lb { color: var(--qp-muted); }
+:root:root .adj button { background: var(--qp-secondary); border: 0; box-shadow: var(--qp-small); color: var(--qp-text); font-weight: 400; }
+:root:root .adj button:active:not(:disabled) { box-shadow: var(--qp-down); }
+
+/* your visit */
+:root:root .vc { background: var(--qp-surface); border: 0; border-radius: 26px; box-shadow: var(--qp-out); }
+:root:root .vc .k { color: var(--qp-muted); font-weight: 700; }
+:root:root .vlink, :root:root .priv summary { color: var(--qp-ice-text); }
+:root:root .orb.done { color: var(--qp-on-primary); }
+:root:root .orb i { box-shadow: none; }
+:root:root :focus-visible { outline: 2px solid var(--qp-outline); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { :root:root .send, :root:root .go, :root:root .vb, :root:root .item { transition: none !important; } :root:root .send:active, :root:root .go:active, :root:root .vb:active { transform: none !important; } }

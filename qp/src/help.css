@@ -1,0 +1,30 @@
+/* Quiet Precision Soft layer for the front desk help page. Emergency red keeps its meaning in both themes. */
+:root:root { color-scheme: dark; --ink: var(--qp-text); --mut: var(--qp-muted); --line: var(--qp-divider); --bg: var(--qp-surface); --card: var(--qp-surface); --teal: var(--qp-ice-text);
+  --you: #8fcfa5; --youbg: rgba(143,207,165,.16); --mgr: #e2c08a; --mgrbg: rgba(226,192,138,.16); --em: #f0a091; --embg: rgba(232,146,124,.18); --qp-stop: #b3261e; }
+:root:root[data-theme="light"] { color-scheme: light; --you: #1d6b3a; --youbg: rgba(29,107,58,.12); --mgr: #7a5a1e; --mgrbg: rgba(122,90,30,.14); --em: #a3211b; --embg: rgba(163,33,27,.1); }
+:root:root, :root:root body { background: var(--qp-surface); color: var(--qp-text); font-family: var(--qp-sans); font-variant-numeric: tabular-nums; }
+:root:root body { transition: background-color 350ms var(--qp-ease), color 350ms var(--qp-ease); }
+:root:root button, :root:root input, :root:root select { font-family: var(--qp-sans); }
+:root:root header { background: var(--qp-surface); color: var(--qp-text); border-bottom: 1px solid var(--qp-divider); }
+:root:root .mark small { color: var(--qp-muted); font-family: var(--qp-sans); font-weight: 400; }
+:root:root #studio { background: var(--qp-control); color: var(--qp-text); border: 0; border-radius: 3rem; box-shadow: var(--qp-down); min-height: 44px; padding-left: 14px; font-weight: 400; }
+:root:root #q { background: var(--qp-control); color: var(--qp-text); border: 0; border-radius: 3rem; box-shadow: var(--qp-down); min-height: 48px; padding-left: 20px; padding-right: 20px; }
+:root:root #q::placeholder { color: var(--qp-muted); opacity: 1; }
+:root:root h2, :root:root .ans h3 { font-family: var(--qp-serif); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+:root:root h2 { font-size: 1.75rem; } :root:root .ans h3 { font-size: 1.9rem; }
+:root:root .em { background: var(--qp-stop); color: #fff; border-radius: 24px; box-shadow: var(--qp-out); transition: transform .2s var(--qp-snap), box-shadow .2s; }
+:root:root .em:active { transform: scale(.985); box-shadow: inset 3px 3px 7px #0006; }
+:root:root .cat, :root:root .item { background: var(--qp-surface); border: 0; box-shadow: var(--qp-small); transition: transform .2s var(--qp-snap), box-shadow .2s; touch-action: manipulation; }
+:root:root .cat { border-radius: 22px; box-shadow: var(--qp-out); } :root:root .item { border-radius: 20px; min-height: 52px; }
+:root:root .cat:active, :root:root .item:active { transform: scale(.985); box-shadow: var(--qp-down); transition-duration: 95ms; }
+:root:root .cat b { font-weight: 700; } :root:root .cat span { color: var(--qp-muted); }
+:root:root .ans { background: var(--qp-surface); border: 0; border-radius: 26px; box-shadow: var(--qp-out); }
+:root:root .chain { background: var(--qp-control); border: 0; border-radius: 20px; box-shadow: var(--qp-down); }
+:root:root .badge { border-radius: 3rem; }
+:root:root .dot.mgr { background: var(--mgr); } :root:root .dot.em { background: #e5533f; } :root:root .dot.you { background: var(--you); }
+:root:root .back, :root:root .row a { color: var(--qp-ice-text); }
+:root:root button:focus-visible, :root:root a:focus-visible, :root:root input:focus-visible, :root:root select:focus-visible { outline: 2px solid var(--qp-outline); outline-offset: 3px; }
+.qp-theme-row { text-align: center; padding: 20px 16px 48px; }
+.qp-theme-switch { font: 400 .875rem var(--qp-sans); color: var(--qp-muted); background: var(--qp-secondary); border: 0; border-radius: 3rem; min-height: 44px; padding: 8px 20px; box-shadow: var(--qp-small); cursor: pointer; }
+.qp-theme-switch:active { box-shadow: var(--qp-down); }
+@media (prefers-reduced-motion: reduce) { :root:root .cat, :root:root .item, :root:root .em, :root:root body { transition: none !important; } :root:root .cat:active, :root:root .item:active, :root:root .em:active { transform: none !important; } }

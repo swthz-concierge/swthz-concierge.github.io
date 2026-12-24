@@ -1,0 +1,160 @@
+/* Quiet Precision Soft layer for the Hub family: Manager Hub, availability, the Hub site and the EOS / closing checklist app.
+   These apps share one set of names (--paper, --card, --ink, .btn, .box, .tab ...). This layer points those names at the
+   Soft values and reshapes the controls: raised buttons, inset fields, flat rows. Behaviour is untouched. */
+:root:root, :root:root body.cc {
+  color-scheme: dark;
+  --paper: var(--qp-surface); --card: var(--qp-surface); --ink: var(--qp-text); --muted: var(--qp-muted); --line: var(--qp-edge);
+  --bar: transparent; --bar-ink: var(--qp-muted);
+  --accent: var(--qp-ice-text); --accent-soft: var(--qp-selection); --tan: var(--qp-primary); --tan-hi: var(--qp-primary-lift);
+  --ok: #8fcfa5; --ok-soft: rgba(143,207,165,.16); --warn: #e2c08a; --warn-soft: rgba(226,192,138,.16);
+  --danger: var(--qp-alert); --danger-soft: rgba(232,146,124,.18); --check: var(--qp-primary);
+  --display: var(--qp-sans); --body: var(--qp-sans);
+}
+:root:root[data-theme="light"], :root:root[data-theme="light"] body.cc {
+  color-scheme: light;
+  --ok: #3f6b4b; --ok-soft: rgba(63,107,75,.14); --warn: #7a5a1e; --warn-soft: rgba(122,90,30,.14); --danger-soft: rgba(184,70,42,.13);
+}
+
+/* canvas and type */
+:root:root body, :root:root body.cc { background: var(--qp-surface); color: var(--qp-text); font-family: var(--qp-sans); font-size: 16px; letter-spacing: 0; font-variant-numeric: tabular-nums; transition: background-color 350ms var(--qp-ease), color 350ms var(--qp-ease); }
+:root:root body.cc, :root:root body.cc button, :root:root body.cc input, :root:root body.cc select, :root:root body.cc textarea, :root:root body.cc h3,
+:root:root body.cc .label, :root:root body.cc .tab, :root:root body.cc .btn, :root:root body.cc .bar, :root:root body.cc th,
+:root:root button, :root:root input, :root:root select, :root:root textarea { font-family: var(--qp-sans); }
+:root:root h1, :root:root body.cc h1, :root:root body.cc.cc-mgr #app > h1 { font-family: var(--qp-serif); font-weight: 400; text-transform: none; letter-spacing: -.045em; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1.02; color: var(--qp-text); }
+:root:root body.cc.cc-mgr #app > h1 { font-size: 30px; letter-spacing: -.035em; }
+:root:root .lead { color: var(--qp-muted); font-weight: 400; font-size: .9375rem; letter-spacing: 0; }
+:root:root .label, :root:root body.cc .label, :root:root .optform .ot, :root:root .tdh, :root:root .lsec, :root:root .links .lsec, :root:root .add summary, :root:root .sub,
+:root:root th, :root:root body.cc th, :root:root .nums small, :root:root .rvsum small, :root:root .ktile small, :root:root .btab th, :root:root .side th {
+  font-family: var(--qp-sans); font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--qp-muted); }
+:root:root .label { font-size: .75rem; letter-spacing: .2em; }
+:root:root .gday h3, :root:root .gcard h3, :root:root body.cc .gcard h3, :root:root .card h3 { font-family: var(--qp-sans); font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 1.0625rem; color: var(--qp-text); }
+:root:root .nums b, :root:root .ktile b, :root:root .bgoal b, :root:root .rvsum b, :root:root .revh b, :root:root .cc-tile b { font-weight: 400; letter-spacing: -.05em; }
+:root:root .meta, :root:root .goal, :root:root .empty, :root:root .legend, :root:root .optin { font-weight: 400; }
+:root:root a, :root:root body.cc a, :root:root .lnk a, :root:root .optin a, :root:root .dlink span, :root:root .hitem .t small a, :root:root button.linkish, :root:root .prospr { color: var(--qp-ice-text); }
+:root:root .prospr, :root:root .clock .row span { font-family: var(--qp-sans); text-transform: none; letter-spacing: 0; font-weight: 700; font-size: .9375rem; }
+
+/* section bar becomes a quiet label on a one-pixel rule */
+:root:root .bar, :root:root body.cc .bar { background: transparent; color: var(--qp-muted); font-family: var(--qp-sans); font-weight: 700; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; border-radius: 0; border-bottom: 1px solid var(--qp-divider); padding-left: 2px; padding-right: 2px; }
+
+/* raised surfaces */
+:root:root .box, :root:root .gcard, :root:root .dfold, :root:root .locbox, :root:root .card, :root:root .ck,
+:root:root body.cc .box, :root:root body.cc .gcard, :root:root body.cc .dfold, :root:root .cc-panel, :root:root .cc-panel .gcard, :root:root .cc-panel .box {
+  background: var(--qp-surface); border: 0; border-radius: 26px; box-shadow: var(--qp-out); }
+:root:root .ktile, :root:root .gday, :root:root body.cc .ktile, :root:root body.cc .gday, :root:root .cc-tile, :root:root .nums div, :root:root .bgoal div, :root:root .rvsum div {
+  background: var(--qp-surface); border: 0; border-radius: 20px; box-shadow: var(--qp-small); }
+:root:root .cc-panel #pulse > .box, :root:root .ckmiss { background: transparent; box-shadow: none; }
+:root:root .ckmiss { border: 1px dashed var(--qp-edge); }
+:root:root .locbox.need { box-shadow: var(--qp-out), 0 0 0 2px var(--qp-alert); background: var(--qp-surface); }
+:root:root button.cc-tile:hover { background: var(--qp-quiet); }
+:root:root .cc-tile.hot { box-shadow: var(--qp-small), inset 0 -2px 0 var(--danger); } :root:root .cc-tile.warn { box-shadow: var(--qp-small), inset 0 -2px 0 var(--warn); }
+:root:root .cc-panel > h2 { font-family: var(--qp-serif); font-weight: 400; font-size: 26px; letter-spacing: -.03em; }
+:root:root .hitem, :root:root .rv { background: var(--qp-surface); border-top: 0; border-right: 0; border-bottom: 0; border-radius: 16px; box-shadow: var(--qp-small); }
+:root:root .hitem.t-promo, :root:root .rv.t-passive { border-left-color: var(--qp-primary); } :root:root .hitem.t-promo .dot { background: var(--qp-primary); }
+:root:root .gday.wkstart, :root:root .day.wkstart { border-top: 1px solid var(--qp-edge); }
+:root:root .empty { border: 1px dashed var(--qp-edge); border-radius: 20px; color: var(--qp-muted); }
+
+/* buttons: raised, press reverses the shadow */
+:root:root .btn, :root:root body.cc .btn, :root:root .btn.red, :root:root a.btn, :root:root body.cc a.btn {
+  font-family: var(--qp-sans); font-weight: 700; font-size: .9375rem; letter-spacing: 0; text-transform: none; min-height: 48px; padding: 11px 24px;
+  border: 0; border-radius: 3rem; background: linear-gradient(155deg, var(--qp-primary-lift), var(--qp-primary)); color: var(--qp-on-primary);
+  box-shadow: -4px -4px 10px var(--qp-glow), 4px 7px 13px var(--qp-shade), inset 1px 1px 2px #ffffff70, inset -1px -2px 3px #00000025;
+  transition: transform .2s var(--qp-snap), box-shadow .2s; touch-action: manipulation; }
+:root:root .btn:hover:not(:disabled), :root:root .btn.red:hover:not(:disabled) { background: linear-gradient(155deg, var(--qp-primary-lift), var(--qp-primary)); filter: brightness(1.03); }
+:root:root .btn:active:not(:disabled) { transform: scale(.975); box-shadow: inset 3px 3px 7px #0005, inset -3px -3px 7px #fff2; transition-duration: 95ms; }
+:root:root .btn.ghost, :root:root body.cc .btn.ghost, :root:root a.btn.ghost, :root:root body.cc a.btn.ghost { background: var(--qp-secondary); color: var(--qp-text); font-weight: 400; box-shadow: var(--qp-out); border: 0; }
+:root:root .btn.ghost:hover:not(:disabled) { background: var(--qp-secondary); color: var(--qp-text); filter: brightness(1.03); }
+:root:root .btn.ghost:active:not(:disabled) { box-shadow: var(--qp-down); }
+:root:root .btn.small { min-height: 40px; font-size: .8125rem; padding: 7px 16px; letter-spacing: 0; }
+:root:root .btn:disabled, :root:root body.cc .btn[disabled] { opacity: .5; }
+:root:root :focus-visible { outline: 2px solid var(--qp-outline); outline-offset: 3px; }
+
+/* fields: inset */
+:root:root select, :root:root input[type=text], :root:root input[type=number], :root:root input[type=time], :root:root input[type=date], :root:root input[type=tel], :root:root textarea, :root:root .optform input[type=tel],
+:root:root body.cc input, :root:root body.cc select, :root:root body.cc textarea {
+  background: var(--qp-control); color: var(--qp-text); border: 0; border-radius: 3rem; box-shadow: var(--qp-down); }
+:root:root textarea, :root:root body.cc textarea { border-radius: 20px; }
+:root:root select:focus, :root:root input:focus, :root:root textarea:focus { border-color: transparent; outline: none; box-shadow: var(--qp-down), 0 0 0 2px var(--qp-outline); }
+:root:root ::placeholder { color: var(--qp-muted); opacity: 1; }
+:root:root td input, :root:root td input:focus { box-shadow: none !important; border-radius: 0; }
+:root:root td input:focus-visible { outline: 2px solid var(--qp-outline); outline-offset: 0; }
+:root:root .chip input, :root:root .optin input, :root:root .hitem input, :root:root .stc input, :root:root body.cc input[type=checkbox], :root:root body.cc input[type=radio] { accent-color: var(--qp-primary); box-shadow: none; }
+:root:root input[type=checkbox], :root:root input[type=radio] { box-shadow: none; border-radius: 6px; }
+:root:root input[type=radio] { border-radius: 50%; }
+
+/* custom check boxes (EOS): inset when empty, beige when ticked */
+:root:root .loc input, :root:root .row input { background: var(--qp-control); border: 0; box-shadow: var(--qp-down), 0 0 0 1px var(--qp-box-edge); border-radius: 7px; }
+:root:root .row input[type=radio] { border-radius: 50%; }
+:root:root .loc input:checked, :root:root .row input:checked { background: linear-gradient(155deg, var(--qp-primary-lift), var(--qp-primary)); box-shadow: var(--qp-small); }
+:root:root .loc input:checked::after, :root:root .row input:checked::after { border-color: var(--qp-on-primary); }
+:root:root .row input[type=radio]:checked::after { background: var(--qp-on-primary); }
+
+/* chips and segmented choices: raised until chosen, then pressed in */
+:root:root .chip, :root:root .loc { background: var(--qp-secondary); border: 0; border-radius: 3rem; box-shadow: var(--qp-small); font-family: var(--qp-sans); font-weight: 400; font-size: .875rem; letter-spacing: 0; text-transform: none; color: var(--qp-text); }
+:root:root .loc span { font-family: var(--qp-sans); font-weight: 400; font-size: .875rem; letter-spacing: 0; text-transform: none; }
+:root:root .chip:has(input:checked), :root:root .loc:has(input:checked) { background: var(--qp-selection); box-shadow: var(--qp-down); border: 0; }
+:root:root .loc:has(input:checked) span, :root:root .chip:has(input:checked) { font-weight: 700; }
+:root:root .seg, :root:root .seg2, :root:root .cc-seg { background: var(--qp-track); border: 0; border-radius: 2rem; box-shadow: var(--qp-down); padding: 4px; }
+:root:root .seg label, :root:root .seg2 button, :root:root .cc-seg button { font-family: var(--qp-sans); font-weight: 400; font-size: .8125rem; letter-spacing: 0; text-transform: none; border: 0; border-radius: 2rem; color: var(--qp-muted); background: transparent; }
+:root:root .seg input:checked + label, :root:root .seg2 button.on, :root:root .cc-seg button[aria-selected="true"] { background: var(--qp-secondary); color: var(--qp-text); font-weight: 700; box-shadow: var(--qp-small); }
+:root:root .seg input[value=off]:checked + label { background: var(--qp-secondary); color: var(--danger); border: 0; }
+:root:root .seg input:focus-visible + label { outline: 2px solid var(--qp-outline); outline-offset: 2px; }
+:root:root .cc-seg i, :root:root .tab .n, :root:root body.cc .tab .n { background: var(--qp-alert); color: var(--qp-on-alert); font-weight: 700; }
+
+/* tabs: flat words, the current one underlined */
+:root:root .tabs, :root:root body.cc.cc-mgr #app > .tabs { border-bottom: 1px solid var(--qp-divider); }
+:root:root .tab, :root:root body.cc .tab { font-family: var(--qp-sans); font-weight: 400; font-size: .9375rem; letter-spacing: 0; text-transform: none; color: var(--qp-muted); background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none; padding: 12px 6px; }
+:root:root .tab:hover { color: var(--qp-text); }
+:root:root .tab[aria-selected="true"], :root:root body.cc .tab[aria-selected="true"] { color: var(--qp-text); font-weight: 700; background: none; box-shadow: none; border-bottom-color: var(--qp-text); }
+@media (max-width: 640px) { :root:root .tabs:has(.tab:nth-child(6)) .tab { font-size: .8125rem; padding: 12px 8px; } }
+@media (max-width: 480px) { :root:root .tab, :root:root .tabs:has(.tab:nth-child(5)) .tab { font-size: .8125rem; letter-spacing: 0; } :root:root h1 { font-size: 2.1rem; } }
+
+/* rows, tables and routine data stay flat */
+:root:root .row, :root:root .item, :root:root .dlink, :root:root .cc-do, :root:root .ckh, :root:root .gsec .label, :root:root body.cc .gsec .label { border-color: var(--qp-divider); }
+:root:root th, :root:root td, :root:root .av th, :root:root .av td, :root:root .side td, :root:root .side th { border-color: var(--qp-divider); }
+:root:root th { background: transparent; font-size: .6875rem; }
+:root:root .btab th { border-bottom: 1px solid var(--qp-edge); }
+:root:root .who.me, :root:root .who.me small { background: var(--qp-primary); color: var(--qp-on-primary); }
+:root:root .hitem .t small a.zoom { color: var(--qp-on-primary); }
+:root:root .clock .row { border: 0; border-radius: 20px; background: var(--qp-selection); }
+:root:root .clock .row span { color: var(--qp-text); }
+:root:root .ckr { background: var(--qp-selection); border-left-color: var(--qp-primary); }
+:root:root .ckrep summary, :root:root .ckpast summary { color: var(--qp-ice-text); }
+
+/* status: colour always sits beside its word */
+:root:root .pill, :root:root .chip.full, :root:root .chip.part { font-family: var(--qp-sans); font-weight: 700; letter-spacing: .04em; box-shadow: none; }
+:root:root .chip.full { background: var(--ok-soft); color: var(--ok); } :root:root .chip.part { background: var(--warn-soft); color: var(--warn); }
+:root:root .msg, :root:root .notice { border-radius: 16px; font-weight: 400; }
+:root:root .toast { background: var(--qp-raised); color: var(--qp-text); box-shadow: var(--qp-lift); font-weight: 400; }
+
+/* progress: inset track, ice fill */
+:root:root .meter .track, :root:root .rev .track { background: var(--qp-progress-track); box-shadow: var(--qp-down); border-radius: 1rem; }
+:root:root .meter .fill, :root:root .rev .fill { background: linear-gradient(var(--qp-ice-top), var(--qp-ice)); border-radius: 1rem; transition: width 640ms var(--qp-ease); }
+:root:root .meter.full .fill, :root:root .rev .fill.ok { background: var(--ok); }
+
+/* bottom bars: opaque, with a one-pixel rule */
+:root:root .sticky, :root:root .submitbar, :root:root body.cc #sticky { background: var(--qp-surface); border-top: 1px solid var(--qp-divider); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--qp-text); }
+:root:root .cc-bar { background: var(--qp-surface); border-top: 1px solid var(--qp-divider); color: var(--qp-muted); font-family: var(--qp-sans); }
+:root:root .cc-bar::before { display: none; } :root:root .cc-bar b { color: var(--qp-text); }
+:root:root .cc-dot { background: var(--qp-ice); } :root:root .cc-dot.old { background: var(--qp-primary); }
+:root:root .cc-do small { color: var(--qp-muted); } :root:root .cc-do-dot { background: var(--qp-faint); }
+:root:root .cc-do.hot .cc-do-dot { background: var(--qp-alert); } :root:root .cc-do.warn .cc-do-dot { background: var(--qp-primary); }
+
+/* the opening screen keeps the brand: always Dusk, whatever the theme */
+:root:root #splash { background: #202023; color: #faf8f5; font-family: var(--qp-sans); }
+:root:root #splash .sp-rule { background: #d5bea3; }
+:root:root #splash .sp-page { color: #d5bea3; font-weight: 700; letter-spacing: .235em; }
+:root:root #splash .sp-q { font-family: var(--qp-serif); font-weight: 400; font-size: clamp(1.5rem, 4.4vw, 2.2rem); line-height: 1.25; letter-spacing: -.02em; color: #faf8f5; }
+:root:root #splash .sp-date { color: #c1bfbd; }
+:root:root #splash .sp-btn { background: linear-gradient(155deg, #f0e2d0, #d5bea3); color: #161514; border: 0; border-radius: 3rem; min-height: 48px; padding: 14px 48px; font: 700 .9375rem var(--qp-sans); letter-spacing: 0; text-transform: none;
+  box-shadow: -4px -4px 10px #3c3c40a6, 4px 7px 13px #09090bbc, inset 1px 1px 2px #ffffff70, inset -1px -2px 3px #00000025; transition: transform .2s var(--qp-snap), box-shadow .2s; }
+:root:root #splash .sp-btn:hover, :root:root #splash .sp-btn:focus-visible { background: linear-gradient(155deg, #f0e2d0, #d5bea3); color: #161514; }
+:root:root #splash .sp-btn:focus-visible { outline: 2px solid #b2dcff; outline-offset: 3px; }
+:root:root #splash .sp-btn:active { transform: scale(.975); box-shadow: inset 3px 3px 7px #0005, inset -3px -3px 7px #fff2; }
+
+/* theme switch, added at the foot of the page */
+.qp-theme-row { text-align: center; padding: 28px 16px 110px; }
+.qp-theme-switch { font: 400 .875rem var(--qp-sans); color: var(--qp-muted); background: var(--qp-secondary); border: 0; border-radius: 3rem; min-height: 44px; padding: 8px 20px; box-shadow: var(--qp-small); cursor: pointer; transition: transform .2s var(--qp-snap), box-shadow .2s; }
+.qp-theme-switch:active { transform: scale(.975); box-shadow: var(--qp-down); }
+
+@media (prefers-reduced-motion: reduce) { :root:root .btn, :root:root body, .qp-theme-switch, :root:root #splash .sp-btn, :root:root .meter .fill, :root:root .rev .fill { transition: none !important; } :root:root .btn:active, .qp-theme-switch:active, :root:root #splash .sp-btn:active { transform: none !important; } }
+@media (prefers-contrast: more), (forced-colors: active) { :root:root .btn, :root:root select, :root:root input, :root:root textarea, :root:root .seg, :root:root .seg2, :root:root .chip, :root:root .loc, :root:root .box, :root:root .card { outline: 1px solid currentColor; } }
